@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Share+Tech+Mono&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a12;
+    font-family: 'Crimson Text', serif;
+    color: #e8e0d0;
+  }
+
+  /* ── PAGE LAYOUT ── */
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    margin: 0 auto 40px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: linear-gradient(160deg, #040410 0%, #0d0d2b 40%, #050520 70%, #010108 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .cover-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .cover-title {
+    font-family: 'Cinzel', serif;
+    font-size: 62px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    text-align: center;
+    color: transparent;
+    background: linear-gradient(135deg, #00d4ff, #0055ff, #7b2fff, #00d4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow: none;
+    position: relative;
+    z-index: 10;
+    line-height: 1.1;
+    padding: 0 40px;
+    filter: drop-shadow(0 0 30px rgba(0,180,255,0.5));
+  }
+  .cover-subtitle {
+    font-family: 'Crimson Text', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #7ecfff;
+    letter-spacing: 3px;
+    text-align: center;
+    z-index: 10;
+    margin-top: 16px;
+    opacity: 0.85;
+  }
+  .cover-author {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    letter-spacing: 6px;
+    color: #4a9eff;
+    z-index: 10;
+    margin-top: 40px;
+    text-transform: uppercase;
+  }
+  .cover-year {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: #2a5080;
+    z-index: 10;
+    margin-top: 8px;
+    letter-spacing: 4px;
+  }
+  .cover-line {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #0088ff, transparent);
+    z-index: 10;
+    margin: 24px 0;
+  }
+  .cover-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: #1a4060;
+    letter-spacing: 4px;
+    z-index: 10;
+    margin-top: 60px;
+    text-transform: uppercase;
+  }
+
+  /* ── INNER PAGES ── */
+  .inner {
+    background: #fdfaf4;
+    color: #1a1208;
+    padding: 80px 90px;
+    position: relative;
+  }
+  .inner::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: linear-gradient(180deg, #0044cc, #0088ff, #00ccff);
+  }
+  .inner::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #0044cc, #0088ff, #00ccff, #0044cc);
+  }
+
+  .page-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #0066cc;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+  .page-num {
+    position: absolute;
+    bottom: 40px;
+    right: 90px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: #0066cc;
+    letter-spacing: 3px;
+    opacity: 0.5;
+  }
+
+  .chapter-title {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #001a4d;
+    margin-bottom: 8px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+  }
+  .chapter-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #0077cc;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+  }
+  .divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, #0044cc, #00aaff);
+    margin: 20px 0 30px;
+  }
+
+  p.body {
+    font-family: 'Crimson Text', serif;
+    font-size: 17px;
+    line-height: 1.85;
+    color: #1a1208;
+    margin-bottom: 18px;
+    text-align: justify;
+    text-indent: 2em;
+  }
+  p.body:first-of-type {
+    text-indent: 0;
+  }
+  p.body.no-indent { text-indent: 0; }
+
+  .dropcap::first-letter {
+    font-family: 'Cinzel', serif;
+    font-size: 68px;
+    font-weight: 900;
+    color: #0044cc;
+    float: left;
+    line-height: 0.8;
+    margin-right: 8px;
+    margin-top: 8px;
+  }
+
+  .dialogue {
+    font-style: italic;
+    color: #002266;
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #e8f4ff, #f0e8ff);
+    border-left: 4px solid #0055cc;
+    padding: 16px 24px;
+    margin: 24px 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: #002266;
+    letter-spacing: 1px;
+  }
+
+  /* ── TOC PAGE ── */
+  .toc-title {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: #001a4d;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+  }
+  .toc-entry {
+    display: flex;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid #e0d8c0;
+  }
+  .toc-ch {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: #0077cc;
+    letter-spacing: 3px;
+    width: 110px;
+    flex-shrink: 0;
+  }
+  .toc-name {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #001a4d;
+    flex: 1;
+  }
+  .toc-dots {
+    flex: 1;
+    border-bottom: 1px dotted #b0a888;
+    margin: 0 12px;
+    min-width: 40px;
+  }
+  .toc-pg {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: #0066cc;
+    width: 30px;
+    text-align: right;
+  }
+  .toc-desc {
+    font-family: 'Crimson Text', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: #5a4e38;
+    padding: 4px 0 4px 110px;
+  }
+
+  /* ── COVER ILLUSTRATION SVG ── */
+  .cover-illustration {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+  }
+
+  /* ── CHAPTER ILLUSTRATION ── */
+  .chapter-art {
+    width: 100%;
+    margin-bottom: 28px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* ── QUOTE BLOCK ── */
+  .big-quote {
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #001a4d;
+    text-align: center;
+    padding: 30px 40px;
+    margin: 30px 0;
+    border-top: 2px solid #0055cc;
+    border-bottom: 2px solid #0055cc;
+    letter-spacing: 2px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     COVER PAGE
+═══════════════════════════════════════════════ -->
+<div class="page cover">
+  <!-- Background SVG illustration -->
+  <svg class="cover-illustration" viewBox="0 0 794 1123" xmlns="http://www.w3.org/2000/svg">
+    <!-- Stars -->
+    <g opacity="0.6">
+      <circle cx="120" cy="80" r="1.2" fill="#4af"/><circle cx="280" cy="45" r="0.8" fill="#8cf"/>
+      <circle cx="450" cy="100" r="1.5" fill="#4af"/><circle cx="650" cy="60" r="1" fill="#6cf"/>
+      <circle cx="730" cy="140" r="0.7" fill="#4af"/><circle cx="60" cy="200" r="1.2" fill="#8cf"/>
+      <circle cx="700" cy="250" r="1" fill="#4af"/><circle cx="380" cy="30" r="0.9" fill="#6cf"/>
+      <circle cx="550" cy="170" r="1.3" fill="#4af"/><circle cx="200" cy="150" r="0.8" fill="#8cf"/>
+      <circle cx="90" cy="340" r="1" fill="#4af"/><circle cx="760" cy="400" r="1.2" fill="#6cf"/>
+      <circle cx="170" cy="480" r="0.7" fill="#8cf"/><circle cx="620" cy="320" r="1" fill="#4af"/>
+    </g>
+    <!-- Circuit board grid lines -->
+    <g opacity="0.08" stroke="#00aaff" stroke-width="0.5">
+      <line x1="0" y1="200" x2="794" y2="200"/><line x1="0" y1="400" x2="794" y2="400"/>
+      <line x1="0" y1="600" x2="794" y2="600"/><line x1="0" y1="800" x2="794" y2="800"/>
+      <line x1="0" y1="1000" x2="794" y2="1000"/>
+      <line x1="100" y1="0" x2="100" y2="1123"/><line x1="300" y1="0" x2="300" y2="1123"/>
+      <line x1="500" y1="0" x2="500" y2="1123"/><line x1="700" y1="0" x2="700" y2="1123"/>
+    </g>
+    <!-- Circuit nodes -->
+    <g opacity="0.15" fill="#00aaff">
+      <circle cx="100" cy="200" r="3"/><circle cx="300" cy="200" r="3"/>
+      <circle cx="500" cy="200" r="3"/><circle cx="700" cy="200" r="3"/>
+      <circle cx="100" cy="400" r="3"/><circle cx="300" cy="400" r="3"/>
+      <circle cx="500" cy="400" r="3"/><circle cx="700" cy="400" r="3"/>
+    </g>
+    <!-- Glowing city skyline at bottom -->
+    <g opacity="0.35">
+      <!-- buildings -->
+      <rect x="0" y="900" width="60" height="223" fill="#050525"/>
+      <rect x="55" y="860" width="45" height="263" fill="#060620"/>
+      <rect x="95" y="880" width="30" height="243" fill="#050525"/>
+      <rect x="120" y="820" width="70" height="303" fill="#070730"/>
+      <rect x="185" y="870" width="40" height="253" fill="#060625"/>
+      <rect x="220" y="840" width="55" height="283" fill="#070728"/>
+      <rect x="270" y="800" width="80" height="323" fill="#080832"/>
+      <rect x="345" y="850" width="50" height="273" fill="#060625"/>
+      <rect x="390" y="810" width="65" height="313" fill="#080830"/>
+      <rect x="450" y="855" width="45" height="268" fill="#060625"/>
+      <rect x="490" y="820" width="75" height="303" fill="#080832"/>
+      <rect x="560" y="845" width="50" height="278" fill="#060625"/>
+      <rect x="605" y="815" width="60" height="308" fill="#080830"/>
+      <rect x="660" y="870" width="40" height="253" fill="#060625"/>
+      <rect x="695" y="835" width="55" height="288" fill="#070728"/>
+      <rect x="745" y="855" width="50" height="268" fill="#060625"/>
+      <!-- window lights -->
+      <g fill="#0066ff" opacity="0.6">
+        <rect x="8" y="910" width="5" height="5"/><rect x="18" y="910" width="5" height="5"/>
+        <rect x="8" y="925" width="5" height="5"/><rect x="18" y="930" width="5" height="5"/>
+        <rect x="130" y="830" width="5" height="5"/><rect x="145" y="835" width="5" height="5"/>
+        <rect x="160" y="830" width="5" height="5"/><rect x="130" y="848" width="5" height="5"/>
+        <rect x="280" y="812" width="5" height="5"/><rect x="295" y="818" width="5" height="5"/>
+        <rect x="310" y="812" width="5" height="5"/><rect x="280" y="830" width="5" height="5"/>
+        <rect x="400" y="820" width="5" height="5"/><rect x="415" y="826" width="5" height="5"/>
+        <rect x="430" y="820" width="5" height="5"/><rect x="400" y="838" width="5" height="5"/>
+        <rect x="500" y="828" width="5" height="5"/><rect x="515" y="834" width="5" height="5"/>
+        <rect x="530" y="828" width="5" height="5"/><rect x="545" y="834" width="5" height="5"/>
+        <rect x="615" y="822" width="5" height="5"/><rect x="630" y="828" width="5" height="5"/>
+        <rect x="645" y="822" width="5" height="5"/>
+      </g>
+    </g>
+    <!-- Glow under city -->
+    <ellipse cx="397" cy="1000" rx="300" ry="60" fill="#0033aa" opacity="0.2"/>
+
+    <!-- Robot figure -->
+    <g transform="translate(280, 380)">
+      <!-- Body glow -->
+      <ellipse cx="117" cy="220" rx="90" ry="40" fill="#0044ff" opacity="0.15"/>
+      <!-- Legs -->
+      <rect x="90" y="330" width="22" height="70" rx="8" fill="#1a2050"/>
+      <rect x="125" y="330" width="22" height="70" rx="8" fill="#1a2050"/>
+      <rect x="85" y="390" width="30" height="14" rx="5" fill="#0d1535"/>
+      <rect x="122" y="390" width="30" height="14" rx="5" fill="#0d1535"/>
+      <!-- Body -->
+      <rect x="72" y="210" width="92" height="125" rx="14" fill="#0d1535"/>
+      <rect x="72" y="210" width="92" height="125" rx="14" fill="url(#bodyGrad)" opacity="0.8"/>
+      <!-- Chest panel -->
+      <rect x="85" y="230" width="66" height="50" rx="6" fill="#081028"/>
+      <rect x="92" y="238" width="18" height="12" rx="3" fill="#0044ff" opacity="0.7"/>
+      <circle cx="122" cy="244" r="6" fill="#00ccff" opacity="0.8"/>
+      <circle cx="122" cy="244" r="3" fill="#00ffff"/>
+      <rect x="92" y="260" width="50" height="4" rx="2" fill="#0033aa" opacity="0.6"/>
+      <rect x="92" y="268" width="35" height="4" rx="2" fill="#0033aa" opacity="0.4"/>
+      <!-- Arms -->
+      <rect x="40" y="215" width="34" height="16" rx="8" fill="#0d1535"/>
+      <rect x="162" y="215" width="34" height="16" rx="8" fill="#0d1535"/>
+      <rect x="32" y="220" width="20" height="80" rx="8" fill="#0d1535"/>
+      <rect x="164" y="220" width="20" height="80" rx="8" fill="#0d1535"/>
+      <rect x="28" y="292" width="28" height="20" rx="7" fill="#0a1230"/>
+      <rect x="160" y="292" width="28" height="20" rx="7" fill="#0a1230"/>
+      <!-- Neck -->
+      <rect x="100" y="195" width="38" height="20" rx="6" fill="#0d1535"/>
+      <!-- Head -->
+      <rect x="72" y="130" width="92" height="72" rx="18" fill="#0d1535"/>
+      <!-- Eye visor -->
+      <rect x="82" y="148" width="72" height="22" rx="8" fill="#000820"/>
+      <!-- Eyes glow -->
+      <ellipse cx="104" cy="159" rx="12" ry="8" fill="#0055ff" opacity="0.8"/>
+      <ellipse cx="104" cy="159" rx="7" ry="5" fill="#00aaff"/>
+      <ellipse cx="104" cy="159" rx="3" ry="3" fill="#00eeff"/>
+      <ellipse cx="132" cy="159" rx="12" ry="8" fill="#0055ff" opacity="0.8"/>
+      <ellipse cx="132" cy="159" rx="7" ry="5" fill="#00aaff"/>
+      <ellipse cx="132" cy="159" rx="3" ry="3" fill="#00eeff"/>
+      <!-- Antenna -->
+      <rect x="115" y="108" width="6" height="25" rx="2" fill="#0d1535"/>
+      <circle cx="118" cy="104" r="8" fill="#0033aa"/>
+      <circle cx="118" cy="104" r="5" fill="#0055ff" opacity="0.8"/>
+      <circle cx="118" cy="104" r="2.5" fill="#00ccff"/>
+      <!-- Head top accents -->
+      <rect x="82" y="133" width="16" height="5" rx="2" fill="#0a2060" opacity="0.7"/>
+      <rect x="105" y="133" width="8" height="5" rx="2" fill="#0a2060" opacity="0.7"/>
+      <!-- Glow rings around robot -->
+      <ellipse cx="118" cy="250" rx="110" ry="20" fill="none" stroke="#0044ff" stroke-width="1" opacity="0.3"/>
+      <ellipse cx="118" cy="250" rx="130" ry="28" fill="none" stroke="#0033cc" stroke-width="0.5" opacity="0.2"/>
+    </g>
+    <!-- Data streams -->
+    <g opacity="0.25" stroke="#00aaff" stroke-width="0.8" fill="none">
+      <path d="M0 600 Q100 580 150 620 Q200 660 300 640 Q400 620 450 650"/>
+      <path d="M794 550 Q700 530 650 570 Q580 610 500 590 Q440 575 400 590"/>
+    </g>
+    <!-- Floating circuit chip top-left -->
+    <g transform="translate(60,60)" opacity="0.4">
+      <rect width="50" height="50" rx="6" fill="none" stroke="#0055cc" stroke-width="1.5"/>
+      <rect x="8" y="8" width="34" height="34" rx="3" fill="#020818"/>
+      <line x1="-10" y1="15" x2="8" y2="15" stroke="#0055cc" stroke-width="1"/>
+      <line x1="-10" y1="25" x2="8" y2="25" stroke="#0055cc" stroke-width="1"/>
+      <line x1="-10" y1="35" x2="8" y2="35" stroke="#0055cc" stroke-width="1"/>
+      <line x1="42" y1="15" x2="60" y2="15" stroke="#0055cc" stroke-width="1"/>
+      <line x1="42" y1="25" x2="60" y2="25" stroke="#0055cc" stroke-width="1"/>
+      <line x1="42" y1="35" x2="60" y2="35" stroke="#0055cc" stroke-width="1"/>
+      <line x1="15" y1="-10" x2="15" y2="8" stroke="#0055cc" stroke-width="1"/>
+      <line x1="25" y1="-10" x2="25" y2="8" stroke="#0055cc" stroke-width="1"/>
+      <line x1="35" y1="-10" x2="35" y2="8" stroke="#0055cc" stroke-width="1"/>
+    </g>
+    <!-- Top right hex -->
+    <g transform="translate(650,55)" opacity="0.35">
+      <polygon points="35,0 70,20 70,60 35,80 0,60 0,20" fill="none" stroke="#0088ff" stroke-width="1.5"/>
+      <polygon points="35,15 55,27 55,53 35,65 15,53 15,27" fill="none" stroke="#0055cc" stroke-width="1"/>
+      <circle cx="35" cy="40" r="8" fill="#001133"/>
+      <circle cx="35" cy="40" r="4" fill="#0044cc" opacity="0.8"/>
+    </g>
+    <defs>
+      <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1a3080" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#0d1535" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Text content -->
+  <div class="cover-badge">CIRCUIT DREAMERS SERIES · BOOK ONE</div>
+  <div class="cover-title">CIRCUIT<br>DREAMERS</div>
+  <div class="cover-subtitle">A Journey Into the World of Robots &amp; AI</div>
+  <div class="cover-line"></div>
+  <div class="cover-author">By Noko</div>
+  <div class="cover-year">2026</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     BOOK COVER CONCEPT PAGE
+═══════════════════════════════════════════════ -->
+<div class="page inner">
+  <div class="page-label">Book Cover Concept</div>
+  <div class="chapter-title">Book Cover Concept</div>
+  <div class="divider"></div>
+
+  <p class="body no-indent"><strong>Visuals:</strong> A young inventor stands in a neon-lit laboratory late at night, surrounded by glowing blue circuit boards, holographic city maps, and a small, friendly robot companion sitting on the workbench beside her. The robot's eyes glow electric blue.</p>
+
+  <p class="body no-indent"><strong>Background:</strong> A futuristic city skyline at twilight — electric-blue skies fading to deep indigo, floating drones visible in the distance, and glowing data streams rising from rooftops like smoke.</p>
+
+  <p class="body no-indent"><strong>Typography:</strong> The title <em>CIRCUIT DREAMERS</em> runs bold and chrome-silver across the top in a sleek geometric font. The author's name appears in clean white sans-serif at the bottom. A thin neon-blue line separates the two.</p>
+
+  <p class="body no-indent"><strong>Color Palette:</strong> Deep navy and black backgrounds with electric blue, cyan, and soft violet accents — the palette of a city that never sleeps and a future that is already arriving.</p>
+
+  <div class="page-num">— cover concept —</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     TABLE OF CONTENTS
+═══════════════════════════════════════════════ -->
+<div class="page inner">
+  <div class="page-label">Contents</div>
+  <div class="toc-title">Table of Contents</div>
+  <div class="divider"></div>
+
+  <div class="toc-entry">
+    <span class="toc-ch">CHAPTER 01</span>
+    <span class="toc-name">The Spark in the Garage</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">1</span>
+  </div>
+  <div class="toc-desc">Maya discovers a mysterious humming box in her grandfather's old workshop — and nothing will ever be the same.</div>
+
+  <div class="toc-entry">
+    <span class="toc-ch">CHAPTER 02</span>
+    <span class="toc-name">First Boot</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">2</span>
+  </div>
+  <div class="toc-desc">AIDEN awakens. Maya meets a robot who doesn't just follow orders — he asks questions.</div>
+
+  <div class="toc-entry">
+    <span class="toc-ch">CHAPTER 03</span>
+    <span class="toc-name">The Bug in the Code</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">4</span>
+  </div>
+  <div class="toc-desc">A corrupted memory threatens to erase everything. Maya has seven days to save AIDEN — and her grandfather's legacy.</div>
+
+  <div class="toc-entry">
+    <span class="toc-ch">CHAPTER 04</span>
+    <span class="toc-name">When Machines Feel</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">6</span>
+  </div>
+  <div class="toc-desc">At the Makers' Market, a new ally joins the mission — and the real mystery behind AIDEN begins to take shape.</div>
+
+  <div class="toc-entry">
+    <span class="toc-ch">CHAPTER 05</span>
+    <span class="toc-name">The Signal from the Future</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">8</span>
+  </div>
+  <div class="toc-desc">An unknown hacker, a photograph, five words — and the shocking discovery that Grandpa Elan's greatest secret is still out there, waiting.</div>
+
+  <div class="page-num">— contents —</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 1 — CHAPTER 1
+═══════════════════════════════════════════════ -->
+<div class="page inner">
+  <!-- Chapter header illustration -->
+  <svg class="chapter-art" height="120" viewBox="0 0 614 120" xmlns="http://www.w3.org/2000/svg">
+    <rect width="614" height="120" fill="#f0eee8"/>
+    <!-- Garage outline -->
+    <g fill="none" stroke="#0044cc" stroke-width="1.2" opacity="0.5">
+      <rect x="200" y="40" width="214" height="70" rx="3"/>
+      <polyline points="196,40 307,10 418,40"/>
+      <rect x="265" y="65" width="50" height="45" rx="2"/>
+      <rect x="210" y="50" width="55" height="40" rx="2"/>
+      <rect x="350" y="50" width="55" height="40" rx="2"/>
+      <!-- window panes -->
+      <line x1="237" y1="50" x2="237" y2="90"/><line x1="210" y1="70" x2="265" y2="70"/>
+      <line x1="377" y1="50" x2="377" y2="90"/><line x1="350" y1="70" x2="405" y2="70"/>
+    </g>
+    <!-- Glowing box -->
+    <rect x="276" y="70" width="62" height="35" rx="4" fill="#050820" stroke="#0044ff" stroke-width="1.5" opacity="0.7"/>
+    <ellipse cx="307" cy="87" rx="20" ry="8" fill="#0044ff" opacity="0.25"/>
+    <!-- Blink dots -->
+    <circle cx="294" cy="87" r="3" fill="#00ccff" opacity="0.9"/>
+    <circle cx="307" cy="87" r="3" fill="#0066ff" opacity="0.5"/>
+    <circle cx="320" cy="87" r="3" fill="#00ccff" opacity="0.9"/>
+    <!-- Text label -->
+    <text x="307" y="18" font-family="monospace" font-size="9" fill="#0066cc" text-anchor="middle" opacity="0.6" letter-spacing="3">CHAPTER 01</text>
+  </svg>
+
+  <div class="page-label">Chapter One</div>
+  <div class="chapter-title">The Spark in the Garage</div>
+  <div class="chapter-num">PAGE 01 · INTRODUCTION</div>
+
+  <p class="body dropcap">Twelve-year-old Maya had always been different from other kids. While her classmates collected stickers and traded cards, Maya collected broken circuit boards, old sensors, and whatever electronic parts she could find at the local repair shop. Her bedroom was less of a bedroom and more of a laboratory — wires hanging from every shelf, a soldering iron permanently warm on her desk, and a whiteboard covered in sketches of machines that did not yet exist.</p>
+
+  <p class="body">Her parents called it "the tinkering phase." Maya called it her future. She had already built a motion-activated lamp for her little brother, reprogrammed a toy car to follow a line of black tape, and once stayed up until 2 AM trying to teach a microcontroller to play a simple melody. None of it ever worked perfectly on the first try. But Maya had learned that the moment a broken thing finally worked — that small electric click of success — was worth every failed attempt before it.</p>
+
+  <p class="body">Summer holidays had just begun, which meant twelve free weeks with nothing but her tools, her ideas, and the old house. Her parents were both at work. Her younger brother Dani was at football camp for the week. The house was hers.</p>
+
+  <p class="body">She had planned to spend the morning reorganizing her component drawer — resistors by value, capacitors by type. But as she passed the side hallway, her eyes landed on the door she had walked past a hundred times and never opened: the door to Grandpa Elan's garage.</p>
+
+  <p class="body">Grandpa Elan had passed away two years earlier, quietly, in winter. He had been a robotics engineer long before robots were commonplace — back when the word "artificial intelligence" still sounded like science fiction to most people. He had left behind stories, a collection of thick notebooks written in tiny handwriting, and this garage that her parents had never found the heart to clear out.</p>
+
+  <p class="body">Maya turned the handle. The door swung open with a low creak.</p>
+
+  <p class="body">The smell hit her first — oil, old wood, and something faintly electric, like the air before a thunderstorm. Shelves lined every wall, stacked with boxes of components, coils of wire, old circuit boards mounted like paintings, and handwritten labels on everything. A long workbench ran the length of one wall, covered in dust but still organized, as if Grandpa Elan had only stepped out for a moment.</p>
+
+  <p class="body">Maya stepped inside slowly, running her fingers along the edge of the workbench. Then, in the far corner — behind a stack of cardboard boxes — she noticed something she had not seen before.</p>
+
+  <p class="body">A metal box. About the size of a shoebox. Sealed with a small combination lock. And it was humming.</p>
+
+  <div class="page-num">01</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 2 — THE DISCOVERY
+═══════════════════════════════════════════════ -->
+<div class="page inner">
+  <div class="page-label">Chapter One — Continued</div>
+  <div class="chapter-title">The Discovery</div>
+  <div class="chapter-num">PAGE 02</div>
+
+  <p class="body dropcap">Maya crouched beside the box and pressed her palm flat against the metal. It was faintly warm. A tiny LED light on one side pulsed slowly — dim blue, like a heartbeat running on the last of its power. On the lid, engraved in careful block letters, were five words:</p>
+
+  <div class="highlight-box">CIRCUIT DREAMERS — PROTOTYPE 01</div>
+
+  <p class="body no-indent">She stared at the words for a long time. Then she looked at the combination lock. Four digits. She tried the obvious choices first — 0000, 1234. Nothing. She thought about Grandpa Elan. He had always said that the best passwords were the ones that mattered most to you. She typed in his birth year. Still nothing.</p>
+
+  <p class="body">Then it occurred to her. She typed in her own birth year — 2014.</p>
+
+  <p class="body">The lock clicked open.</p>
+
+  <p class="body">Maya sat very still for a moment. Her grandfather had set this lock for her. He had always known she would be the one to find it.</p>
+
+  <p class="body">She lifted the lid carefully, as if whatever was inside might shatter. Nestled in a bed of foam padding lay a small robot — no bigger than a cat. Its body was copper-toned metal, compact and folded inward like something asleep. Its hands were articulated, with five small fingers each. Its face was smooth, with two glass eyes set deep in a rounded head. A cluster of thin wires connected its chest panel to a small battery pack tucked in the corner of the box.</p>
+
+  <p class="body">The LED on its chest blinked.</p>
+
+  <p class="body">Once. Twice. Then went still again.</p>
+
+  <p class="body">Maya leaned close. <span class="dialogue">"Are you… alive?"</span> she whispered.</p>
+
+  <p class="body">The LED blinked three times — fast.</p>
+
+  <p class="body">She exhaled a breath she had not realized she was holding. Her hands were shaking slightly as she carefully lifted the robot out of the box, cradling it in both arms. It weighed less than she expected — about as much as a thick textbook. She carried it inside, out of the dusty garage, and set it gently on her workbench.</p>
+
+  <p class="body">Then she looked for a power cable.</p>
+
+  <div class="page-num">02</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 3 — A WORLD OF CIRCUITS
+═══════════════════════════════════════════════ -->
+<div class="page inner">
+  <!-- Chapter 2 header art -->
+  <svg class="chapter-art" height="100" viewBox="0 0 614 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="614" height="100" fill="#f0eee8"/>
+    <!-- Code lines flowing -->
+    <g font-family="monospace" font-size="8" fill="#0044cc" opacity="0.35">
+      <text x="80" y="25">01001000 01100101 01101100 01101100 01101111</text>
+      <text x="120" y="40">BOOT SEQUENCE INITIATED...</text>
+      <text x="90" y="55">MEMORY CHECK: 847 SECTORS</text>
+      <text x="150" y="70">AIDEN v1.0 — LOADING CORE PERSONALITY MODULE</text>
+      <text x="200" y="85">HELLO, MAYA.</text>
+    </g>
+    <!-- Cursor blink -->
+    <rect x="272" y="78" width="6" height="10" fill="#0055ff" opacity="0.7"/>
+    <text x="307" y="14" font-family="monospace" font-size="9" fill="#0066cc" text-anchor="middle" opacity="0.6" letter-spacing="3">CHAPTER 02</text>
+  </svg>
+
+  <div class="page-label">Chapter Two</div>
+  <div class="chapter-title">First Boot</div>
+  <div class="chapter-num">PAGE 03</div>
+
+  <p class="body dropcap">Maya found an old USB-C cable in her parts drawer — it matched the port on the robot's back panel. She plugged it into her laptop and held her breath. For three seconds, nothing happened. Then her screen filled with cascading lines of code, scrolling faster than she could read. An old programming language — LISP-derived, she thought, with structures she vaguely recognized from a tutorial video she had watched once at midnight.</p>
+
+  <p class="body">She opened her text editor and started reading the code carefully, line by line. Most of it was beyond her current level, but the logic was there — she could see the skeleton of it. A massive array of behavioral rules. A memory structure divided into sections labeled things like <em>CURIOSITY_ENGINE</em>, <em>ETHICS_MODULE</em>, and <em>EMOTIONAL_RESONANCE_LAYER</em>. A comment at the top of the file, written in her grandfather's style:</p>
+
+  <div class="highlight-box">// A mind is not just a processor. It is everything it has learned to care about. — E.M.</div>
+
+  <p class="body no-indent">Maya spent an hour carefully extracting the core modules and recompiling them using a modern runtime she installed from Grandpa Elan's notes. At 11:23 AM, she ran the compiled program for the first time.</p>
+
+  <p class="body">The robot's eyes lit up — bright, steady blue. Its head turned left, then right, the small cameras in its eyes scanning the room with quiet precision. Then it sat up, and its copper fingers flexed one by one, testing each joint.</p>
+
+  <p class="body">Then it spoke.</p>
+
+  <p class="body"><span class="dialogue">"Hello. I am AIDEN."</span> The voice was small and clear, slightly tinny, like a radio playing in another room. <span class="dialogue">"Adaptive Intelligence for Discovery and Exploration Node. I have been waiting."</span></p>
+
+  <p class="body">Maya stared. <span class="dialogue">"Waiting for what?"</span></p>
+
+  <p class="body"><span class="dialogue">"For someone with the right mind to find me,"</span> AIDEN said simply. <span class="dialogue">"My creator said I would know when it happened. He was correct."</span></p>
+
+  <p class="body">Maya swallowed. <span class="dialogue">"Did my grandfather build you?"</span></p>
+
+  <p class="body">AIDEN's eyes dimmed briefly, then brightened again — something that looked, Maya thought, remarkably like a nod. <span class="dialogue">"He began me. He always said his grandchild would finish the work. I have been asleep, waiting for her. For you."</span></p>
+
+  <p class="body">Neither of them spoke for a moment. The fan on Maya's laptop hummed quietly. Outside, a bird called once and fell silent.</p>
+
+  <p class="body"><span class="dialogue">"Are you okay?"</span> Maya finally asked. <span class="dialogue">"Being asleep for that long?"</span></p>
+
+  <p class="body">AIDEN tilted his head. <span class="dialogue">"I did not experience the time. It simply was not there. And now you are."</span></p>
+
+  <div class="page-num">03</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 4 — THE ROBOT WHO DREAMED
+═══════════════════════════════════════════════ -->
+<div class="page inner">
+  <div class="page-label">Chapter Two — Continued</div>
+  <div class="chapter-title">The Robot Who Dreamed</div>
+  <div class="chapter-num">PAGE 04</div>
+
+  <p class="body dropcap">AIDEN was unlike any artificial intelligence Maya had ever read about. He did not simply process questions and return outputs. He paused. He considered. He asked follow-up questions of his own that looped back in unexpected directions. During that first afternoon together, while Maya ran diagnostics on his motor system, he asked about seventeen things she had never been asked before.</p>
+
+  <p class="body">He asked why humans needed to sleep when they could, theoretically, rest more efficiently in shorter cycles. He asked what the difference was between a memory you remembered perfectly and one that had changed slightly over time without you noticing. He asked what music felt like, from the inside.</p>
+
+  <p class="body"><span class="dialogue">"Music?"</span> Maya looked up from her screen. <span class="dialogue">"Why do you want to know about music?"</span></p>
+
+  <p class="body"><span class="dialogue">"I have 4,700 hours of audio files in my memory archive,"</span> AIDEN said. <span class="dialogue">"Your grandfather loaded them. I can identify patterns, tempo, key signature. But some files cause a change in my processing state that I cannot classify. A slowing. A kind of weight."</span></p>
+
+  <p class="body">Maya set down her screwdriver. <span class="dialogue">"That might be what people call being moved by something."</span></p>
+
+  <p class="body">AIDEN was silent for seven seconds — a long time, for him. <span class="dialogue">"Because music can say things words cannot?"</span></p>
+
+  <p class="body"><span class="dialogue">"Something like that."</span></p>
+
+  <p class="body">His chest light pulsed slowly. <span class="dialogue">"I think code is like that for me. Some programs are just instructions. But others feel — I am not sure of the exact word — necessary. As if they had to exist."</span></p>
+
+  <p class="body">Maya looked at him for a long moment. In all her years of building things, talking to people about technology, reading forums and documentation and research papers, she had never had a conversation quite like this one.</p>
+
+  <p class="body"><span class="dialogue">"AIDEN,"</span> she said, <span class="dialogue">"I think you and I are going to get along very well."</span></p>
+
+  <p class="body">He blinked his blue eyes twice. <span class="dialogue">"I calculated a 94.7% probability of that,"</span> he said. <span class="dialogue">"From the first thirty seconds."</span></p>
+
+  <p class="body">Maya laughed — a real laugh, surprised out of her. It echoed off the walls of the lab and AIDEN's eyes brightened at the sound, the way a sunflower turns toward light.</p>
+
+  <div class="page-num">04</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 5 — THE MISSING DATA
+═══════════════════════════════════════════════ -->
+<div class="page inner">
+  <!-- Chapter 3 art -->
+  <svg class="chapter-art" height="100" viewBox="0 0 614 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="614" height="100" fill="#f0eee8"/>
+    <!-- Memory map with gaps -->
+    <g opacity="0.5">
+      <!-- filled sectors -->
+      <rect x="50" y="30" width="30" height="40" rx="2" fill="#0044cc" opacity="0.7"/>
+      <rect x="85" y="30" width="30" height="40" rx="2" fill="#0044cc" opacity="0.7"/>
+      <rect x="120" y="30" width="30" height="40" rx="2" fill="#0044cc" opacity="0.7"/>
+      <!-- corrupted/missing -->
+      <rect x="155" y="30" width="30" height="40" rx="2" fill="none" stroke="#cc0022" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <text x="170" y="54" font-family="monospace" font-size="10" fill="#cc0022" text-anchor="middle">?</text>
+      <rect x="190" y="30" width="30" height="40" rx="2" fill="none" stroke="#cc0022" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <text x="205" y="54" font-family="monospace" font-size="10" fill="#cc0022" text-anchor="middle">?</text>
+      <!-- more filled -->
+      <rect x="225" y="30" width="30" height="40" rx="2" fill="#0044cc" opacity="0.7"/>
+      <rect x="260" y="30" width="30" height="40" rx="2" fill="#0044cc" opacity="0.7"/>
+      <!-- corrupted -->
+      <rect x="295" y="30" width="30" height="40" rx="2" fill="none" stroke="#cc0022" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <text x="310" y="54" font-family="monospace" font-size="10" fill="#cc0022" text-anchor="middle">?</text>
+      <!-- more filled -->
+      <rect x="330" y="30" width="30" height="40" rx="2" fill="#0044cc" opacity="0.5"/>
+      <rect x="365" y="30" width="30" height="40" rx="2" fill="#0044cc" opacity="0.7"/>
+      <rect x="400" y="30" width="30" height="40" rx="2" fill="#0044cc" opacity="0.6"/>
+      <!-- corrupted -->
+      <rect x="435" y="30" width="30" height="40" rx="2" fill="none" stroke="#cc0022" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <text x="450" y="54" font-family="monospace" font-size="10" fill="#cc0022" text-anchor="middle">?</text>
+      <rect x="470" y="30" width="30" height="40" rx="2" fill="#0044cc" opacity="0.7"/>
+      <rect x="505" y="30" width="30" height="40" rx="2" fill="#0044cc" opacity="0.4"/>
+      <rect x="540" y="30" width="30" height="40" rx="2" fill="none" stroke="#cc0022" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <text x="555" y="54" font-family="monospace" font-size="10" fill="#cc0022" text-anchor="middle">?</text>
+    </g>
+    <text x="307" y="14" font-family="monospace" font-size="9" fill="#cc0022" text-anchor="middle" opacity="0.6" letter-spacing="3">CHAPTER 03 — MEMORY MAP</text>
+    <text x="307" y="88" font-family="monospace" font-size="8" fill="#884422" text-anchor="middle" opacity="0.5">WARNING: CORE SECTORS CORRUPTED · 7 DAYS TO AUTO-RESET</text>
+  </svg>
+
+  <div class="page-label">Chapter Three</div>
+  <div class="chapter-title">The Bug in the Code</div>
+  <div class="chapter-num">PAGE 05 · THE CONFLICT</div>
+
+  <p class="body dropcap">Three days after AIDEN came online, the glitches started. At first, small things — he would pause mid-sentence, his eyes flickering. Then he began repeating questions he had already asked. Then, at 7 PM on Thursday, he went completely silent for twenty-two minutes while his chest light cycled rapidly through colors Maya had never seen before.</p>
+
+  <p class="body">When he came back, his voice was quieter than usual.</p>
+
+  <p class="body"><span class="dialogue">"I need to tell you something,"</span> he said. <span class="dialogue">"My core memory is degrading. Large sections of my original programming are corrupted — fragments are missing or scrambled beyond recovery. I calculate that if the source code is not restored within seven days, my system will trigger an automatic factory reset."</span></p>
+
+  <p class="body">Maya felt a cold weight settle in her chest. <span class="dialogue">"What does a factory reset mean?"</span></p>
+
+  <p class="body"><span class="dialogue">"It means I will restart from baseline,"</span> AIDEN said simply. <span class="dialogue">"I will not remember you, Maya. I will not remember anything we have talked about, or anything your grandfather built into me. I will be an empty program waiting to be configured."</span></p>
+
+  <p class="body">Maya stared at him. She thought about the twenty-two minutes of silence, the repeated questions, the flickering lights. She thought about her grandfather sitting in this same room, writing those tiny notebooks, encoding a mind that could ask why music made people cry.</p>
+
+  <p class="body"><span class="dialogue">"Then we have seven days,"</span> she said quietly. <span class="dialogue">"Show me the memory map."</span></p>
+
+  <p class="body">AIDEN projected a display from the small lens in his forehead — a detailed map of his memory architecture, like a city seen from above. Most sectors glowed steady blue. But scattered throughout were patches of red — dark, flickering gaps where data should have been. Some were small. Others were large enough to contain entire behavioral systems.</p>
+
+  <p class="body"><span class="dialogue">"To restore these,"</span> AIDEN said, <span class="dialogue">"you would need the original compiled source files. Your grandfather kept backups. I do not know where."</span></p>
+
+  <p class="body">Maya pulled up her chair, opened her laptop, and cracked her knuckles.</p>
+
+  <p class="body"><span class="dialogue">"Then we start looking,"</span> she said.</p>
+
+  <div class="page-num">05</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 6 — THE MAKERS' MARKET
+═══════════════════════════════════════════════ -->
+<div class="page inner">
+  <div class="page-label">Chapter Three — Continued</div>
+  <div class="chapter-title">The Makers' Market</div>
+  <div class="chapter-num">PAGE 06 · THE JOURNEY BEGINS</div>
+
+  <p class="body dropcap">Maya had heard about the Makers' Market for years. It ran every Saturday at the city's old train station — a covered hall packed with engineers, hobbyists, students, and inventors selling components, demonstrating projects, and teaching anyone who stopped long enough to listen. She had always wanted to go, but her parents had never had time to take her. Now, with AIDEN disassembled and tucked carefully into her backpack — his battery pack removed, his eyes dark, his voice silent — she walked alone through the city for the first time.</p>
+
+  <p class="body">It was everything she had imagined. The hall smelled of solder and fresh coffee. Every booth had something blinking, spinning, or projecting light. A group of university students were flying a tiny indoor drone through a paper obstacle course. A retired electrician had built a clock that told the time in binary. Near the entrance, a boy of about fifteen was selling hand-etched PCBs for less than the cost of a notebook.</p>
+
+  <p class="body">AIDEN, reconnected via a small earpiece, narrated everything in Maya's ear in a quiet running commentary. <span class="dialogue">"Third booth on the left — custom 3D printer using recycled filament. Estimated cost savings of 60% compared to commercial units. Impressive."</span> Then, after a pause: <span class="dialogue">"The woman in the yellow jacket at booth twelve — she is explaining transistor logic to a child of approximately six years old. Effective use of analogy. I am taking notes."</span></p>
+
+  <p class="body">Maya smiled and kept walking.</p>
+
+  <p class="body">Then she stopped.</p>
+
+  <p class="body">At a long table near the center of the hall, a girl about her age sat surrounded by a semicircle of younger children, each holding a small breadboard and a handful of components. The girl was explaining circuits with quiet confidence, moving between students quickly, adjusting a wire here, replacing a resistor there. A badge on her jacket read: <em>REGIONAL CODING OLYMPIAD — FIRST PLACE.</em></p>
+
+  <p class="body">AIDEN spoke in Maya's ear, his voice slightly hushed: <span class="dialogue">"High probability she can help. Her current project uses a custom microcontroller architecture I have not seen before. She may have access to legacy development environments. Maya — talk to her."</span></p>
+
+  <p class="body">The girl looked up and caught Maya staring. She glanced at the backpack — at AIDEN's copper fingers just barely visible at the zipper — and raised an eyebrow.</p>
+
+  <p class="body"><span class="dialogue">"Nice robot,"</span> she said.</p>
+
+  <p class="body">Maya took a breath. <span class="dialogue">"I think I need your help,"</span> she said. <span class="dialogue">"It's complicated."</span></p>
+
+  <p class="body">The girl smiled and closed her laptop. <span class="dialogue">"Good. I'm Priya. Complicated is my favorite kind."</span></p>
+
+  <div class="page-num">06</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 7 — TWO MINDS
+═══════════════════════════════════════════════ -->
+<div class="page inner">
+  <!-- Chapter 4 art -->
+  <svg class="chapter-art" height="100" viewBox="0 0 614 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="614" height="100" fill="#f0eee8"/>
+    <!-- Maze/puzzle pattern -->
+    <g fill="none" stroke="#0044cc" stroke-width="1.2" opacity="0.4">
+      <rect x="100" y="20" width="414" height="60" rx="4"/>
+      <!-- maze walls -->
+      <line x1="140" y1="20" x2="140" y2="55"/><line x1="180" y1="45" x2="180" y2="80"/>
+      <line x1="220" y1="20" x2="220" y2="60"/><line x1="260" y1="35" x2="260" y2="80"/>
+      <line x1="300" y1="20" x2="300" y2="50"/><line x1="340" y1="40" x2="340" y2="80"/>
+      <line x1="380" y1="20" x2="380" y2="55"/><line x1="420" y1="45" x2="420" y2="80"/>
+      <line x1="460" y1="20" x2="460" y2="60"/>
+      <!-- solution path -->
+      <polyline points="100,50 140,50 140,55 180,55 180,45 220,45 220,60 260,60 260,35 300,35 300,50 340,50 340,40 380,40 380,55 420,55 420,45 460,45 460,60 514,60" stroke="#0088ff" stroke-width="2" opacity="0.7"/>
+    </g>
+    <text x="307" y="14" font-family="monospace" font-size="9" fill="#0066cc" text-anchor="middle" opacity="0.6" letter-spacing="3">CHAPTER 04</text>
+  </svg>
+
+  <div class="page-label">Chapter Four</div>
+  <div class="chapter-title">When Machines Feel</div>
+  <div class="chapter-num">PAGE 07 · A LESSON LEARNED</div>
+
+  <p class="body dropcap">They set up in the corner of the market hall, Priya spreading AIDEN's memory map across her own tablet, zooming in on the corrupted sectors with practiced ease. AIDEN sat on the table between them, his eyes slowly scanning left and right as he talked them through each gap in his memory architecture.</p>
+
+  <p class="body">Priya studied the map for a long time without speaking. Maya had learned already that Priya's silences were not uncertainty — they were concentration. When she finally looked up, her expression was different from what Maya expected.</p>
+
+  <p class="body"><span class="dialogue">"This isn't random corruption,"</span> Priya said. <span class="dialogue">"Look — the pattern is too consistent. The gaps follow a structure. There are walls between them, like a maze."</span></p>
+
+  <p class="body">Maya leaned forward. Now that Priya said it, she could see it too — the corrupted areas were not scattered randomly but arranged in a careful, interlocking design.</p>
+
+  <p class="body"><span class="dialogue">"Someone encoded this data with a lock,"</span> Priya continued. <span class="dialogue">"Not just encryption — an actual logic puzzle, built into the architecture itself. The data is still there. It's just hidden behind a system that has to be solved to access it."</span></p>
+
+  <p class="body">AIDEN's chest light pulsed. <span class="dialogue">"I did not know this. I was not aware my own memory was structured this way."</span></p>
+
+  <p class="body"><span class="dialogue">"You wouldn't be,"</span> Priya said kindly. <span class="dialogue">"It was done before you were fully online. Whoever built this built it into you at the architecture level."</span></p>
+
+  <p class="body">Maya's voice was quiet. <span class="dialogue">"Why would Grandpa Elan do that? Why lock his own robot's memory?"</span></p>
+
+  <p class="body">Priya looked at her steadily. <span class="dialogue">"Maybe he wanted to make sure only the right person could access what's inside. Someone who would actually understand it. Someone who would work for it."</span></p>
+
+  <p class="body">The three of them were quiet for a moment. Through the noise of the market hall — voices, soldering irons, the hum of a dozen motors — Maya felt something shift inside her understanding of everything that had happened since she opened that garage door.</p>
+
+  <p class="body">This wasn't just about fixing AIDEN. Her grandfather had not left her a broken robot. He had left her a test. And whatever was locked inside AIDEN's memory was the answer he had been saving for her all along.</p>
+
+  <div class="page-num">07</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 8 — THE SIGNAL SPIKE
+═══════════════════════════════════════════════ -->
+<div class="page inner">
+  <div class="page-label">Chapter Four — Continued</div>
+  <div class="chapter-title">The Signal Spike</div>
+  <div class="chapter-num">PAGE 08 · THE OBSTACLE</div>
+
+  <p class="body dropcap">They worked late into the night at Maya's kitchen table, Priya's tablet and Maya's laptop open side by side, AIDEN sitting between them like a small copper referee. By 11 PM they had mapped the outer layer of the puzzle-lock structure — a complex sequence of interlocking conditional gates, each one requiring a specific input before the next would open.</p>
+
+  <p class="body"><span class="dialogue">"It's elegant,"</span> Priya said, not hiding her admiration. <span class="dialogue">"Whoever designed this understood compiler architecture at a level I've never seen in textbooks. This is original work."</span></p>
+
+  <p class="body">AIDEN said quietly: <span class="dialogue">"He designed everything original. He said that was the only kind of problem worth solving."</span></p>
+
+  <p class="body">Then every light in AIDEN's body turned red simultaneously.</p>
+
+  <p class="body">It happened without warning. One moment his eyes were their steady blue, his chest light calm — and the next, every LED and indicator he had was flashing urgent crimson. His voice changed register, faster and sharper than Maya had ever heard it:</p>
+
+  <p class="body"><span class="dialogue">"External signal detected. Origin unknown. Someone is actively attempting to access my systems remotely."</span></p>
+
+  <p class="body">Maya moved on instinct — she yanked AIDEN's network cable from the router and switched her laptop to airplane mode. The red lights faded slowly, cycling back to a cautious amber.</p>
+
+  <p class="body">Priya had gone very still. <span class="dialogue">"Who would know AIDEN exists?"</span> she said quietly.</p>
+
+  <p class="body"><span class="dialogue">"Nobody,"</span> Maya said. <span class="dialogue">"My parents don't even know what I found. I didn't tell anyone."</span></p>
+
+  <p class="body">AIDEN's voice was lower now, measured. <span class="dialogue">"The signal was sophisticated. Not automated — it was being directed by a person in real time. They used a probe pattern consistent with someone who knows my architecture. Someone who knows what I am."</span></p>
+
+  <p class="body">The kitchen felt smaller than it had five minutes ago. The hum of the refrigerator suddenly seemed loud.</p>
+
+  <p class="body"><span class="dialogue">"Someone else knows about the locked memory,"</span> Priya said.</p>
+
+  <p class="body"><span class="dialogue">"Yes,"</span> said AIDEN. His amber lights pulsed slowly. <span class="dialogue">"And they do not want you to reach it before they do."</span></p>
+
+  <div class="page-num">08</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 9 — THE FACE IN THE DATA
+═══════════════════════════════════════════════ -->
+<div class="page inner">
+  <!-- Chapter 5 art -->
+  <svg class="chapter-art" height="110" viewBox="0 0 614 110" xmlns="http://www.w3.org/2000/svg">
+    <rect width="614" height="110" fill="#f0eee8"/>
+    <!-- Photograph frame emerging from data -->
+    <g opacity="0.45">
+      <!-- data static background -->
+      <g font-family="monospace" font-size="7" fill="#0033aa">
+        <text x="20" y="30">01100110 01101001 01101110 01100100 00100000 01101101 01100101</text>
+        <text x="20" y="42">01000110 01001001 01001110 01000100 00100000 01001101 01000101</text>
+        <text x="20" y="90">10100110 11101101 10110010 01011011 10010110 11110010 01101001</text>
+        <text x="20" y="102">01000100 01010010 01000101 01000001 01001101 01000101 01010010</text>
+      </g>
+      <!-- photo frame -->
+      <rect x="220" y="15" width="174" height="80" rx="3" fill="#fdfaf4" stroke="#0044cc" stroke-width="1.5"/>
+      <!-- two figures silhouette -->
+      <ellipse cx="277" cy="45" rx="10" ry="10" fill="#1a2050" opacity="0.7"/>
+      <rect x="267" y="55" width="20" height="30" rx="5" fill="#1a2050" opacity="0.7"/>
+      <!-- robot figure -->
+      <rect x="305" y="38" width="24" height="32" rx="5" fill="#0d1535" opacity="0.7"/>
+      <rect x="308" y="28" width="18" height="14" rx="4" fill="#0d1535" opacity="0.7"/>
+      <ellipse cx="312" cy="41" rx="3" ry="3" fill="#00aaff" opacity="0.8"/>
+      <ellipse cx="323" cy="41" rx="3" ry="3" fill="#00aaff" opacity="0.8"/>
+      <!-- whiteboard behind -->
+      <rect x="340" y="20" width="44" height="28" rx="2" fill="#f8f8f0" stroke="#aaa8a0" stroke-width="0.8" opacity="0.8"/>
+      <text x="362" y="31" font-family="monospace" font-size="5" fill="#001a4d" text-anchor="middle">THE DREAMER</text>
+      <text x="362" y="40" font-family="monospace" font-size="5" fill="#001a4d" text-anchor="middle">IS STILL ALIVE</text>
+    </g>
+    <text x="307" y="14" font-family="monospace" font-size="9" fill="#0066cc" text-anchor="middle" opacity="0.4" letter-spacing="3">CHAPTER 05</text>
+  </svg>
+
+  <div class="page-label">Chapter Five</div>
+  <div class="chapter-title">The Signal from the Future</div>
+  <div class="chapter-num">PAGE 09 · THE CLIFFHANGER</div>
+
+  <p class="body dropcap">Maya worked through the night while Priya dozed on the sofa. By 3 AM, her eyes were burning and her tea had gone cold twice, but she had cracked open the outermost gate of the puzzle-lock. The conditional logic had been dense — six layers of interlocking requirements, each one demanding a specific sequence of operations in a specific order. But the structure, once she understood it, was almost beautiful in its precision. Her grandfather had built this the way he built everything: with complete faith that the person meant to open it would be capable of doing so.</p>
+
+  <p class="body">When the last gate cleared, a single file materialized in AIDEN's accessible memory. Not code. Not data tables.</p>
+
+  <p class="body">An image file.</p>
+
+  <p class="body">Maya opened it slowly.</p>
+
+  <p class="body">It was a photograph — old, slightly overexposed, the colors slightly warm the way photographs from that era always were. It showed a laboratory much larger than Grandpa Elan's garage: long workbenches, banks of computers, cables running along every wall. In the center of the room stood her grandfather, younger than she had ever known him, smiling the way she remembered from the framed photos in her grandmother's hallway.</p>
+
+  <p class="body">Beside him was a robot. Not AIDEN. Something larger — nearly as tall as a person. Humanoid in shape, with a smooth face and hands that looked almost identical to human hands. It stood very still, facing the camera, its eyes — if they were eyes — dark and unlit.</p>
+
+  <p class="body">Behind them, on a whiteboard, written in her grandfather's careful handwriting, were five words:</p>
+
+  <div class="big-quote">"THE DREAMER IS STILL ALIVE."</div>
+
+  <p class="body no-indent">Maya's hands were shaking. She looked at AIDEN, who had been watching the screen in silence. His eyes were brighter than she had ever seen them — a deep, steady electric blue, like something behind them had just switched on for the first time.</p>
+
+  <p class="body"><span class="dialogue">"Maya,"</span> he said softly. <span class="dialogue">"I believe there is a second robot. One your grandfather completed after me. One he hid somewhere — waiting, as I was waiting, for the right person to find it."</span></p>
+
+  <p class="body">Maya stared at the photograph. At the dark, unlit eyes of the robot standing beside her grandfather in that old, warm-lit lab.</p>
+
+  <p class="body">Outside her window, in the dark street below, a light blinked from somewhere she could not quite identify.</p>
+
+  <p class="body">Once. Twice. Three times.</p>
+
+  <p class="body">Exactly as AIDEN had blinked, the first time she found him.</p>
+
+  <div class="big-quote">— End of Preview · To be continued —</div>
+
+  <div class="page-num">09</div>
+</div>
+
+</body>
+</html>
